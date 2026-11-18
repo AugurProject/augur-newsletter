@@ -1,0 +1,39 @@
+# On the VPS: cp deploy/.env.example deploy/.env, fill it in, then
+#   docker compose -f deploy/compose.yaml up -d --build
+services:
+  web:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    env_file: .env
+    volumes: ["./data:/app/data"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:4321/healthz').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  worker:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    command: ["bun", "worker/index.ts"]
+    env_file: .env
+    volumes: ["./data:/app/data"]
+    restart: unless-stopped
+    # The web server applies migrations first; the worker waits for it.
+    depends_on:
+      web: { condition: service_healthy }
+
+  caddy:
+    image: caddy:2.10
+    ports: ["80:80", "443:443"]
+    environment:
+      MANAGER_HOST: ${MANAGER_HOST:-newsletter.augur.net}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+    depends_on: [web]
+
+volumes:
+  caddy_data:
+  caddy_config:
