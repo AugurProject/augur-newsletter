@@ -1,0 +1,285 @@
+/* Augur newsletter manager: app layout styles, ported from the design canvas (app.css).
+   Role colours and type follow the Augur design system; fonts come from its fonts.css.
+   Layout responds to the width of the nearest .app container (container queries). */
+
+
+:root{
+  --augur-spacing-xs:4px;--augur-spacing-sm:8px;--augur-spacing-md:12px;--augur-spacing-lg:16px;
+  --augur-spacing-xl:24px;--augur-spacing-2xl:32px;--augur-spacing-3xl:40px;
+  --augur-rounded-control:0px;--augur-rounded-surface:0px;
+  --augur-color-accent:#2ae7a8;--augur-color-accent-deep:#095e42;
+}
+[data-theme="dark"]{
+  --background:#0e0e21;--foreground:#f5f5f8;--card:#1d1d30;--card-foreground:#f5f5f8;
+  --popover:#1d1d30;--popover-foreground:#f5f5f8;
+  --primary:#2ae7a8;--primary-foreground:#0e0e21;--primary-hover:#27d19b;--primary-hover-foreground:#0e0e21;
+  --primary-active:#24bc8d;--primary-active-foreground:#0e0e21;
+  --secondary:#1d1d30;--secondary-foreground:#f5f5f8;--secondary-hover:#242438;
+  --muted:#161629;--muted-foreground:#a1a1b8;--accent:#242438;--accent-foreground:#f5f5f8;
+  --destructive:#a1a1b8;--destructive-foreground:#0e0e21;--destructive-hover:#f5f5f8;
+  --border:#71728a;--border-quiet:#242438;--input:#71728a;--input-hover:#a1a1b8;--outline:#383848;
+  --danger:#cf294e;--ring:#2ae7a8;--scrim:rgba(14,14,33,.78);
+}
+[data-theme="light"]{
+  --background:#f5f5f8;--foreground:#0e0e21;--card:#ffffff;--card-foreground:#0e0e21;
+  --popover:#ffffff;--popover-foreground:#0e0e21;
+  --primary:#095e42;--primary-foreground:#ffffff;--primary-hover:#2ae7a8;--primary-hover-foreground:#0e0e21;
+  --primary-active:#0e0e21;--primary-active-foreground:#f5f5f8;
+  --secondary:#ececf2;--secondary-foreground:#0e0e21;--secondary-hover:#e0e0e7;
+  --muted:#ececf2;--muted-foreground:#4a4b61;--accent:#ececf2;--accent-foreground:#0e0e21;
+  --destructive:#0e0e21;--destructive-foreground:#ffffff;--destructive-hover:#4a4b61;
+  --border:#e0e0e7;--border-quiet:#e0e0e7;--input:#71728a;--input-hover:#4a4b61;--outline:#e0e0e7;
+  --danger:#cf294e;--ring:#095e42;--scrim:rgba(14,14,33,.48);
+}
+
+html,body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+
+/* Interface type (augur-type-*) */
+.augur-type-display{font:600 40px/44px var(--augur-font-primary);letter-spacing:-0.01em}
+.augur-type-heading-1{font:600 28px/34px var(--augur-font-primary);letter-spacing:-0.005em}
+.augur-type-heading-2{font:600 20px/26px var(--augur-font-primary)}
+.augur-type-body{font:400 16px/24px var(--augur-font-secondary)}
+.augur-type-control{font:600 14px/20px var(--augur-font-primary)}
+.augur-type-ui{font:400 14px/20px var(--augur-font-primary)}
+.augur-type-metadata{font:400 12px/16px var(--augur-font-secondary)}
+.fig{font:600 28px/34px var(--augur-font-primary);font-variant-numeric:tabular-nums}
+.code{font:400 13px/20px var(--augur-font-mono);overflow-wrap:anywhere}
+/* Editorial type for public pages */
+.ed-title{font:600 48px/1.12 var(--augur-font-primary);letter-spacing:-0.03em;margin:0}
+.ed-lead{font:400 20px/30px var(--augur-font-secondary);margin:0}
+.ed-meta{font:400 14px/20px var(--augur-font-secondary)}
+
+.muted{color:var(--muted-foreground)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.m0{margin:0}
+h1,h2,h3,p{margin:0}
+
+/* Containers: every screen root is an .app */
+/* --vh is the viewport height: the browser frame on Main sets it to the frame's height; standalone boards use the window. */
+.app{container-type:inline-size;container-name:app;position:relative;min-height:var(--vh,100vh);
+  background:var(--background);color:var(--foreground);font-family:var(--augur-font-secondary)}
+.screen{padding:40px 48px 64px;display:flex;flex-direction:column;gap:32px}
+.stack{display:flex;flex-direction:column}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.inline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cols-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cols-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;align-items:start}
+.panel{background:var(--muted);padding:24px;display:flex;flex-direction:column;gap:16px}
+.stat{display:flex;flex-direction:column;gap:4px;padding-top:12px;border-top:1px solid var(--border-quiet)}
+
+/* Page header: title on the left, the page's main action pinned top right at every width */
+.page-head{align-self:stretch;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:start}
+.page-actions{display:flex;gap:8px;justify-content:flex-end}
+
+/* Compact header that slides in once the page header scrolls away */
+.sticky-wrap{position:sticky;top:0;height:0;z-index:15}
+.sticky-bar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:10px 48px;background:var(--background);border-bottom:1px solid var(--border-quiet);
+  transform:translateY(-100%);visibility:hidden;transition:transform var(--augur-duration-base,150ms) var(--augur-ease-reveal,ease),visibility 0s linear var(--augur-duration-base,150ms)}
+.sticky-wrap[data-shown="true"] .sticky-bar{transform:none;visibility:visible;transition-delay:0s}
+.sticky-title{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-reduced-motion: reduce){.sticky-bar{transition:none}}
+
+/* Setup wizard */
+.stepper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px;row-gap:0;list-style:none;margin:0;padding:0}
+/* Wide: the li steps dissolve into the grid so the open step's details span the full width under the row */
+.step{display:contents}
+.step-body{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.step-btn{border-top:2px solid var(--border-quiet) !important}
+.step[data-state="done"] .step-btn{border-top-color:var(--foreground) !important}
+.step[data-state="current"] .step-btn{border-top-color:var(--primary) !important}
+.step-btn{width:100%;display:flex;flex-direction:row;align-items:center;gap:12px;padding:12px 0 0;border:0;background:none;color:var(--foreground);text-align:left;cursor:pointer}
+.step-btn:hover .step-name{text-decoration:underline;text-underline-offset:4px}
+.step[data-state="todo"] .step-name{color:var(--muted-foreground)}
+.step-meta{display:inline-flex;align-items:center;gap:6px;color:var(--muted-foreground)}
+.step[data-state="done"] .step-meta{color:var(--foreground);font-weight:600}
+/* Step badge: two text lines tall; a green outlined check when done */
+.step-badge{flex:none;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--border-quiet);color:var(--muted-foreground);font:600 16px/1 var(--augur-font-primary)}
+.step-badge[data-state="current"]{border-color:var(--foreground);color:var(--foreground)}
+.step-badge[data-state="done"]{border-color:var(--primary);color:var(--primary)}
+.ok-line{display:inline-flex;align-items:center;gap:8px}
+.ok-icon{flex:none;color:var(--foreground)}
+.wizard-nav{display:flex;justify-content:space-between;gap:8px;padding-top:24px;border-top:1px solid var(--border-quiet)}
+
+/* Notification bar across the top of the app */
+.notify{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:10px 16px 10px 24px;background:var(--card);border-bottom:1px solid var(--border-quiet);box-shadow:inset 0 2px 0 var(--primary)}
+.notify-text{flex:1 1 280px;min-width:0}
+.notify-cta{flex:none}
+/* The notice sits on the card colour, so its button needs a visible edge (Mist, 3:1) and text-coloured label */
+.notify-cta .aug-button{border:1px solid var(--input);color:var(--foreground)}
+.notify-cta .aug-button:hover{border-color:var(--foreground)}
+.notify-close{flex:none}
+
+/* App shell */
+.shell{display:flex;min-height:var(--vh,100vh)}
+.shell-nav{position:sticky;top:0;align-self:flex-start;height:var(--vh,100vh)}
+.shell-nav{flex:0 0 232px;padding:32px 16px 8px;border-right:1px solid var(--border-quiet);display:flex;flex-direction:column;gap:32px}
+.nav-brand{display:flex;flex-direction:column;gap:4px;padding:0 12px}
+.nav-links{display:flex;flex-direction:column;gap:4px}
+.nav-link{display:flex;align-items:center;min-height:40px;padding:0 12px;border:0;background:none;cursor:pointer;text-align:left;
+  color:var(--muted-foreground);font:400 14px/20px var(--augur-font-primary);white-space:nowrap}
+.nav-link:hover{background:var(--accent);color:var(--foreground)}
+.nav-link[aria-current="page"]{background:var(--accent);color:var(--foreground);font-weight:600;box-shadow:inset 2px 0 0 var(--primary)}
+.nav-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--foreground);cursor:pointer}
+.nav-toggle:hover{background:var(--accent)}
+.nav-menu{display:flex;flex-direction:column;gap:32px;flex:1}
+.nav-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--border-quiet);position:relative}
+.nav-user{width:100%;display:flex;align-items:center;gap:12px;min-width:0;min-height:52px;padding:8px 0 8px 12px;color:var(--foreground)}
+.nav-signout{margin-left:auto}
+.nav-user-chev{flex:none;color:var(--muted-foreground);transition:transform var(--augur-duration-base,150ms) var(--augur-ease-reveal,ease)}
+.nav-user[aria-expanded="true"] .nav-user-chev{transform:rotate(180deg)}
+.user-menu{position:absolute;left:0;right:0;bottom:calc(100% + 4px);z-index:5;background:var(--popover);border:1px solid var(--border-quiet);padding:4px}
+.user-menu-item{width:100%;display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border:0;background:none;color:var(--popover-foreground);cursor:pointer;font:600 14px/20px var(--augur-font-primary);text-align:left}
+.user-menu-item:hover{background:var(--accent)}
+.avatar{flex:none;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--foreground);font:600 14px/1 var(--augur-font-primary)}
+.nav-user-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shell-main{flex:1;min-width:0}
+
+/* Controls the system doesn't ship */
+.back{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0;border:0;background:none;cursor:pointer;
+  color:var(--muted-foreground);font:400 14px/20px var(--augur-font-primary)}
+.back:hover{color:var(--foreground)}
+/* A row of tabs scrolls sideways instead of wrapping when it runs out of room */
+.tabs{display:flex;flex-wrap:nowrap;gap:4px;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scroll-snap-type:x proximity}
+.tabs>*{flex:none;scroll-snap-align:start}
+.tab{min-height:36px;padding:0 16px;border:0;cursor:pointer;background:transparent;color:var(--muted-foreground);
+  font:600 14px/20px var(--augur-font-primary);white-space:nowrap}
+.tab:hover{color:var(--foreground)}
+.tab[aria-pressed="true"]{background:var(--accent);color:var(--foreground);box-shadow:inset 0 -2px 0 var(--primary)}
+.row-link{padding:0;border:0;background:none;cursor:pointer;text-align:left;color:var(--foreground);font:600 14px/20px var(--augur-font-primary)}
+.row-link:hover{text-decoration:underline;text-underline-offset:4px}
+.choice{display:flex;gap:12px;align-items:flex-start;padding:12px 0;cursor:pointer}
+.choice input{margin:2px 0 0;width:16px;height:16px;accent-color:var(--primary)}
+textarea.aug-input{height:auto;min-height:280px;padding:12px;resize:vertical;font:400 14px/22px var(--augur-font-mono)}
+.bar{height:4px;background:var(--secondary-hover)}
+.bar>span{display:block;height:100%;background:var(--primary)}
+.notice{background:var(--card);border-top:2px solid var(--foreground);padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+a{color:var(--foreground);text-underline-offset:4px}
+a:hover{color:var(--foreground);text-decoration-thickness:2px}
+
+/* Filter row: status tabs plus a search icon that expands into a field */
+.filterbar{position:relative;display:flex;align-items:center;gap:16px;justify-content:space-between;min-height:44px}
+.filterbar .tabs{flex:0 1 auto}
+.icon-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;background:none;color:var(--muted-foreground);cursor:pointer}
+.icon-btn:hover{background:var(--accent);color:var(--foreground)}
+.search-box{flex:0 0 320px;display:flex;align-items:center;gap:4px;position:relative}
+.search-box .aug-input{flex:1;min-width:0;padding-left:36px}
+.search-glyph{position:absolute;left:10px;top:50%;margin-top:-9px;color:var(--muted-foreground);pointer-events:none}
+
+/* Tables that become stacked records on narrow screens */
+.table-wrap{border-top:1px solid var(--border-quiet)}
+.rtable{width:100%;border-collapse:collapse;text-align:left}
+.rtable th{padding:12px 16px;font:400 12px/16px var(--augur-font-secondary);color:var(--muted-foreground)}
+.rtable td{padding:16px;vertical-align:top;border-top:1px solid var(--border-quiet);font:400 14px/20px var(--augur-font-primary)}
+.rtable th:first-child,.rtable td:first-child{padding-left:0}
+.rtable th:last-child,.rtable td:last-child{padding-right:0}
+.rtable .num{text-align:right;font-variant-numeric:tabular-nums}
+.rtable .end{text-align:right}
+.row-action{white-space:nowrap}
+
+/* Dialog layer, scoped to its screen */
+.overlay{position:absolute;inset:0;z-index:20;background:var(--scrim);display:flex;align-items:flex-start;justify-content:center;padding:96px 24px 24px}
+.dialog{width:100%;max-width:520px;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border-quiet);
+  padding:24px;display:flex;flex-direction:column;gap:20px}
+.summary{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 16px;margin:0}
+.summary dt{font:400 12px/20px var(--augur-font-secondary);color:var(--muted-foreground)}
+.summary dd{margin:0;font:400 14px/20px var(--augur-font-primary);overflow-wrap:anywhere}
+/* App-level modal: pinned to the visible viewport (--vh) however far the page is scrolled */
+/* App-level modal: fixed to the screen. In the preview, the window's viewport box is the screen,
+   so the dialog and its backdrop stay inside the simulated browser window. */
+.modal-layer{display:contents}
+.modal-overlay{position:fixed;inset:0;z-index:40;align-items:center;padding:24px}
+.dialog-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+
+/* Public pages on augur.net */
+.pub-head{padding:24px 48px;border-bottom:1px solid var(--border-quiet)}
+.pub-head img{display:block;width:150px;height:auto}
+.pub{max-width:640px;margin:0 auto;padding:96px 24px;display:flex;flex-direction:column;gap:24px}
+
+/* Breakpoints, by container width */
+@container app (max-width: 1000px){
+  .screen{padding:32px 32px 56px}
+  .sticky-bar{padding:10px 32px}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container app (max-width: 760px){
+  .shell{flex-direction:column}
+  .shell-nav{position:static;height:auto;align-self:stretch;flex:none;gap:0;padding:4px 8px 4px 16px;border-right:0;border-bottom:1px solid var(--border-quiet)}
+  .nav-brand{padding:0}
+  .nav-brand .augur-type-metadata{display:none}
+  .nav-toggle{display:flex}
+  .nav-menu{display:none;gap:8px;padding:8px 8px 12px 0}
+  .nav-menu[data-open="true"]{display:flex}
+  .nav-link{min-height:44px}
+  .nav-foot{margin-top:0;padding-top:8px;display:flex;flex-direction:column-reverse}
+  .user-menu{position:static;border:0;padding:0 0 0 48px;background:none}
+  .user-menu-item{min-height:44px}
+  .nav-user[aria-expanded="false"] .nav-user-chev{transform:rotate(180deg)}
+  .nav-user[aria-expanded="true"] .nav-user-chev{transform:none}
+  .cols-3{grid-template-columns:minmax(0,1fr)}
+  .pub-head{padding:20px 24px}
+  .pub{padding:56px 24px}
+  .ed-title{font-size:36px}
+}
+@container app (max-width: 600px){
+  .screen{padding:24px 16px 48px;gap:24px}
+  .panel,.notice{padding:16px}
+  .augur-type-heading-1{font-size:24px;line-height:30px}
+  .fig{font-size:24px;line-height:30px}
+  .aug-button,.tab,.aug-input,.back,.row-link{min-height:44px}
+  .page-head{grid-template-columns:minmax(0,1fr);gap:16px}
+  .page-actions{justify-content:flex-start}
+  .sticky-bar{padding:8px 16px}
+  /* Steps become a vertical timeline: badge, two lines of text, a rail to the next step */
+  .stepper{grid-template-columns:minmax(0,1fr);gap:0}
+  .step{display:block;position:relative;padding-bottom:16px}
+  .step-btn{border-top:0 !important}
+  .step-body{margin:12px 0 0 52px;gap:12px}
+  .step:last-child{padding-bottom:0}
+  .step:not(:last-child)::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--border-quiet)}
+  .step[data-state="done"]:not(:last-child)::before{background:var(--primary)}
+  .step-btn{padding:0;min-height:44px}
+  .step-body .panel{background:none;padding:0}
+  .step-body .panel .rtable tr{background:var(--card)}
+  .step-body > .row{flex-direction:column;align-items:stretch;gap:12px}
+  .step-body > .row > :last-child{width:100%}
+  .wizard-nav>*{flex:1 1 0}
+  /* Notice on phones: message and dismiss on top, the action full width under it */
+  .notify{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px 4px;padding:8px 4px 12px 16px}
+  .notify-text{grid-column:1;padding-top:12px}
+  .notify-more{display:block;margin-top:2px}
+  .notify-close{grid-column:2;grid-row:1}
+  .notify-cta{grid-column:1/-1;padding-right:12px}
+  .notify-cta>*{width:100%}
+  .icon-btn{width:44px;height:44px}
+  .filterbar[data-search="true"] .search-box{position:absolute;inset:0;z-index:2;background:var(--background)}
+  .actions-stretch{width:100%}
+  .actions-stretch>*{flex:1 1 auto}
+  .rtable thead{display:none}
+  .rtable,.rtable tbody,.rtable tr,.rtable td{display:block;width:100%}
+  .table-wrap{border-top:0}
+  .rtable tbody{display:flex;flex-direction:column;gap:12px}
+  .rtable tr{background:var(--card);border:1px solid var(--border-quiet);padding:16px}
+  .panel .rtable tr{background:var(--background)}
+  .rtable td:first-child{padding-bottom:8px}
+  .rtable td{border:0;padding:4px 0}
+  .rtable td[data-label]::before{content:attr(data-label);display:block;font:400 12px/16px var(--augur-font-secondary);color:var(--muted-foreground)}
+  .rtable .num,.rtable .end{text-align:left}
+  .rtable td.end{padding-top:12px}
+  .row-action{width:100%;justify-content:center}
+  .rtable .row-link{text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:4px}
+  .overlay{padding:16px;align-items:flex-end}
+  .summary{grid-template-columns:minmax(0,1fr);gap:2px}
+  .summary dd{margin-bottom:8px}
+  /* Phone dialogs: full-width buttons, stacked, primary (last in source) on top */
+  .dialog-actions{flex-direction:column-reverse;align-items:stretch}
+  .dialog-actions>*{flex:none;width:100%}
+  .dialog-actions .aug-button{width:100%;justify-content:center}
+  .ed-title{font-size:32px}
+  .ed-lead{font-size:18px;line-height:28px}
+}

@@ -1,0 +1,60 @@
+---
+import Base from './Base.astro';
+
+interface Props { title: string }
+const { title } = Astro.props;
+const admin = Astro.locals.admin;
+const path = Astro.url.pathname;
+const nav = [
+  { label: 'Campaigns', href: '/campaigns' },
+  { label: 'Subscribers', href: '/subscribers' },
+  { label: 'Settings', href: '/settings' },
+];
+---
+<Base title={title}>
+  <div class="shell">
+    <nav class="shell-nav" aria-label="Newsletter manager">
+      <div class="nav-top">
+        <div class="nav-brand">
+          <span class="augur-type-control" style="font-size: 16px; line-height: 24px; white-space: nowrap">Augur newsletter</span>
+          <span class="augur-type-metadata muted">Campaign manager</span>
+        </div>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" data-nav-toggle>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
+      <div id="nav-menu" class="nav-menu" data-open="false">
+        <div class="nav-links">
+          {nav.map((item) => (
+            <a class="nav-link" href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </div>
+        <div class="nav-foot">
+          <div class="nav-user">
+            <span class="avatar" aria-hidden="true">{admin?.email[0]?.toUpperCase()}</span>
+            <span class="stack" style="gap: 2px; min-width: 0; flex: 1">
+              <span class="augur-type-control nav-user-name">{admin?.email}</span>
+              <span class="augur-type-metadata muted nav-user-name">Admin</span>
+            </span>
+            <form method="post" action="/sign-out">
+              <button type="submit" class="icon-btn nav-signout" aria-label="Sign out" title="Sign out">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" /></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <main class="shell-main"><slot /></main>
+  </div>
+</Base>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const menu = document.getElementById('nav-menu');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu?.setAttribute('data-open', String(open));
+  });
+</script>

@@ -1,0 +1,51 @@
+---
+import { desc } from 'drizzle-orm';
+import Admin from '../../layouts/Admin.astro';
+import { db } from '../../db/client';
+import { campaigns } from '../../db/schema';
+
+const rows = db().select().from(campaigns).orderBy(desc(campaigns.updatedAt)).all();
+const label = { draft: 'Draft', scheduled: 'Scheduled', sending: 'Sending', paused: 'Paused', sent: 'Sent' } as const;
+const fmt = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+const when = (c: (typeof rows)[number]) =>
+  c.status === 'sent' && c.finishedAt ? ['Sent', fmt.format(c.finishedAt)]
+  : c.status === 'scheduled' && c.scheduledAt ? ['Sends at', fmt.format(c.scheduledAt)]
+  : c.startedAt && (c.status === 'sending' || c.status === 'paused') ? ['Started', fmt.format(c.startedAt)]
+  : ['Last edited', fmt.format(c.updatedAt)];
+---
+<Admin title="Campaigns">
+  <div class="screen">
+    <header class="aug-page-header">
+      <div class="page-head">
+        <div class="stack" style="gap: 8px; max-width: 640px">
+          <h1 class="augur-type-heading-1">Campaigns</h1>
+          <p class="augur-type-body muted">Write, schedule and send updates to everyone who signed up on augur.net.</p>
+        </div>
+      </div>
+    </header>
+    {rows.length === 0 ? (
+      <section class="aug-empty-state" style="padding: 48px 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; border-top: 1px solid var(--border-quiet)">
+        <h2 class="aug-empty-state-title augur-type-heading-2">No campaigns yet</h2>
+        <p class="aug-empty-state-description augur-type-body muted" style="max-width: 520px">The editor is the next screen to build. Until then, this list reads straight from the database.</p>
+      </section>
+    ) : (
+      <div class="table-wrap">
+        <table class="rtable">
+          <thead><tr><th scope="col">Campaign</th><th scope="col">Status</th><th scope="col">Date</th></tr></thead>
+          <tbody>
+            {rows.map((c) => {
+              const [dateLabel, date] = when(c);
+              return (
+                <tr>
+                  <td><div class="stack" style="gap: 4px"><span class="augur-type-control">{c.name}</span><span class="augur-type-metadata muted">Subject: {c.subject || '(none yet)'}</span></div></td>
+                  <td data-label="Status"><span class="augur-type-control">{label[c.status]}</span></td>
+                  <td data-label={dateLabel}>{date}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </div>
+</Admin>

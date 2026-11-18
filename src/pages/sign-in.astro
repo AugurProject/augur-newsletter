@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { SESSION_COOKIE, SESSION_MAX_AGE_MS, rateLimiter, signIn } from '../lib/auth';
+import { env } from '../env';
+
+const limit = (globalThis.__signInLimit ??= rateLimiter(10, 15 * 60_000));
+let error = '';
+let email = '';
+const next = Astro.url.searchParams.get('next') ?? '/campaigns';
+const safeNext = next.startsWith('/') && !next.startsWith('//') ? next : '/campaigns';
+
+if (Astro.request.method === 'POST') {
+  const ip = Astro.request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || Astro.clientAddress;
+  const form = await Astro.request.formData();
+  email = String(form.get('email') ?? '');
+  if (!limit(ip)) {
+    error = 'Too many attempts. Wait a few minutes and try again.';
+  } else {
+    const session = await signIn(email, String(form.get('password') ?? ''));
+    if (session) {
+      Astro.cookies.set(SESSION_COOKIE, session.token, {
+        httpOnly: true, sameSite: 'lax', path: '/',
+        secure: env().MANAGER_URL.startsWith('https://'),
+        maxAge: SESSION_MAX_AGE_MS / 1000,
+      });
+      return Astro.redirect(safeNext, 303);
+    }
+    error = 'That email and password don’t match an admin.';
+  }
+}
+---
+<Base title="Sign in">
+  <div style="display: flex; align-items: center; justify-content: center; padding: 48px 16px; min-height: 100vh">
+    <div class="stack" style="width: 100%; max-width: 400px; gap: 32px">
+      <span class="augur-type-heading-1" style="font-size: 32px">Augur</span>
+      <div class="stack" style="gap: 8px">
+        <h1 class="augur-type-heading-1">Sign in to the newsletter manager</h1>
+        <p class="augur-type-body muted">Only admins added on the server can sign in.</p>
+      </div>
+      <form method="post" class="stack" style="gap: 20px">
+        <div class="aug-form-field field">
+          <label for="email" class="augur-type-control">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" required value={email} class="aug-input augur-type-ui" />
+        </div>
+        <div class="aug-form-field field">
+          <label for="password" class="augur-type-control">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required class="aug-input augur-type-ui" aria-describedby={error ? 'signin-error' : undefined} />
+        </div>
+        {error && <p id="signin-error" class="aug-form-field-error augur-type-ui" role="alert">{error}</p>}
+        <button type="submit" class="aug-button aug-button--default aug-button--lg augur-type-control" style="width: 100%">Sign in</button>
+      </form>
+      <p class="augur-type-metadata muted">Forgot the password? Reset it from the server's command line; there's no email reset, so a stolen inbox can't take over the list.</p>
+    </div>
+  </div>
+</Base>

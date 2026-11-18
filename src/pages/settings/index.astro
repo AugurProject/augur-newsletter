@@ -1,0 +1,48 @@
+---
+import Admin from '../../layouts/Admin.astro';
+import { env } from '../../env';
+import { getSender, missingSenderFields, saveSender, senderFields, type SenderKey } from '../../lib/settings';
+
+let saved = false;
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  saveSender(Object.fromEntries((Object.keys(senderFields) as SenderKey[]).map((k) => [k, String(form.get(k) ?? '')])));
+  saved = true;
+}
+const sender = getSender();
+const missing = missingSenderFields(sender);
+const keys = Object.keys(senderFields) as SenderKey[];
+---
+<Admin title="Settings">
+  <div class="screen">
+    <header class="aug-page-header">
+      <div class="page-head">
+        <div class="stack" style="gap: 8px; max-width: 640px">
+          <h1 class="augur-type-heading-1">Settings</h1>
+          <p class="augur-type-body muted">Sender details go in every email. Campaigns can't go to subscribers until all of them are filled in; test sends work meanwhile.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="sender-title">
+      <div class="row">
+        <h2 id="sender-title" class="augur-type-heading-2">Sender details</h2>
+        <span class="augur-type-control ok-line" role="status">{missing.length === 0 ? 'Complete' : `${missing.length} to fill in`}{saved ? ' · Saved' : ''}</span>
+      </div>
+      <form method="post" class="stack" style="gap: 20px; max-width: 640px">
+        {keys.map((key) => (
+          <div class="aug-form-field field">
+            <label for={key} class="augur-type-control">{senderFields[key].label}</label>
+            <input id={key} name={key} value={sender[key]} class="aug-input augur-type-ui" />
+          </div>
+        ))}
+        <dl class="summary">
+          <dt>Manager address</dt><dd class="code">{env().MANAGER_URL}</dd>
+          <dt>Mail transport</dt><dd class="code">{env().MAIL_TRANSPORT === 'aws' ? `AWS SES, ${env().AWS_REGION}` : 'Log only, nothing is sent'}</dd>
+        </dl>
+        <p class="augur-type-metadata muted">The postal address appears in every email footer. Bulk-mail rules in the US and EU expect one.</p>
+        <div class="inline"><button type="submit" class="aug-button aug-button--default aug-button--md augur-type-control">Save sender details</button></div>
+      </form>
+    </section>
+  </div>
+</Admin>

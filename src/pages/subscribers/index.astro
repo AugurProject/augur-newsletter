@@ -1,0 +1,20 @@
+---
+import { sql } from 'drizzle-orm';
+import Admin from '../../layouts/Admin.astro';
+import { db } from '../../db/client';
+
+const counts = db().all<{ status: string; n: number }>(sql`SELECT status, count(*) AS n FROM subscribers GROUP BY status`);
+---
+<Admin title="Subscribers">
+  <div class="screen">
+    <header class="aug-page-header">
+      <div class="stack" style="gap: 8px; max-width: 640px">
+        <h1 class="augur-type-heading-1">Subscribers</h1>
+        <p class="augur-type-body muted">Counts straight from the database. The full list screen is still to build.</p>
+      </div>
+    </header>
+    <dl class="summary">
+      {counts.length === 0 ? <><dt>Subscribers</dt><dd>None yet</dd></> : counts.map((c) => <><dt>{c.status}</dt><dd>{c.n}</dd></>)}
+    </dl>
+  </div>
+</Admin>
