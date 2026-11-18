@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+data/
+deploy/data/
+deploy/backups/
+deploy/.env
+.env
+*.sqlite
+*.sqlite-*
