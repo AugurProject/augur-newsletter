@@ -3,7 +3,7 @@ import { env } from './env';
 import { SESSION_COOKIE, sessionAdmin } from './lib/auth';
 
 /** Paths anyone can reach: the signup API, confirm and unsubscribe links, the SNS webhook, sign-in. */
-const PUBLIC = [/^\/api\/subscribe\/?$/, /^\/c\//, /^\/u\//, /^\/hooks\//, /^\/sign-in\/?$/, /^\/healthz\/?$/, /^\/_astro\//];
+const PUBLIC = [/^\/api\/subscribe\/?$/, /^\/c\//, /^\/u\//, /^\/hooks\//, /^\/sign-in\/?$/, /^\/healthz\/?$/, /^\/_astro\//, /^\/brand\//, /^\/favicon\.svg$/];
 
 export const onRequest = defineMiddleware(async (ctx, next) => {
   const path = ctx.url.pathname;
