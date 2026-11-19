@@ -8,17 +8,20 @@ export type NewsletterProps = {
   bodyHtml: string;
   unsubscribeUrl: string;
   postalAddress: string;
+  privacyUrl: string;
+  logoUrl?: string;
   cta?: { label: string; href: string };
 };
 
-export function Newsletter({ previewText, bodyHtml, unsubscribeUrl, postalAddress, cta }: NewsletterProps) {
+export function Newsletter({ previewText, bodyHtml, unsubscribeUrl, postalAddress, privacyUrl, cta, logoUrl }: NewsletterProps) {
   return (
     <Layout
+      logoUrl={logoUrl}
       preview={previewText}
       footer={
         <>
           <Text style={footerText}>You're getting this because you subscribed at augur.net.</Text>
-          <Text style={footerText}><Link href={unsubscribeUrl} style={footerLink}>Unsubscribe</Link></Text>
+          <Text style={footerText}><Link href={unsubscribeUrl} style={footerLink}>Unsubscribe</Link> · <Link href={privacyUrl} style={footerLink}>Privacy policy</Link></Text>
           <Text style={{ ...footerText, margin: 0 }}>Lituus Foundation · {postalAddress}</Text>
         </>
       }

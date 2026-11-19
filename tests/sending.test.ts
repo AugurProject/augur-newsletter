@@ -30,6 +30,7 @@ describe('sending a campaign', () => {
     expect(m.headers?.['List-Unsubscribe-Post']).toBe('List-Unsubscribe=One-Click');
     expect(m.headers?.['List-Unsubscribe']).toMatch(/^<https:\/\/newsletter\.example\.test\/u\//);
     expect(m.html).toContain('1 Example Street');
+    expect(m.html).toContain('https://www.example.test/privacy/');
     expect(m.html).toContain('<h2');
     expect(m.tags).toEqual({ campaign: String(id), subscriber: expect.any(String) });
   });

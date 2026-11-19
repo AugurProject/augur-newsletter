@@ -32,6 +32,7 @@ async function messageFor(campaign: typeof campaigns.$inferSelect, subscriberId:
     bodyMarkdown: campaign.bodyMarkdown,
     unsubscribeUrl: unsubscribe,
     postalAddress: sender.postalAddress,
+    privacyUrl: sender.privacyUrl,
   });
   return {
     from: `${sender.fromName} <${sender.fromAddress}>`,

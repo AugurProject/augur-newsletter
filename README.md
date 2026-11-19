@@ -42,6 +42,12 @@ bun run worker              # in a second terminal, to process sends
 
 Checks: `bun test`, `bun run typecheck`, `bun run lint`, `bun run build`. Tests use an in-memory database and the log transport, and fail on any network call.
 
+## Prototype
+
+Every screen from the design canvas, clickable, on sample data, at `/prototype` (admins only). A bar on top switches the screen, the sample state (first run, ready, sending, paused by AWS) and the theme. Nothing there is saved or sent. It is on by default outside production; set `PROTOTYPE=on` to show it on a server.
+
+The screens live in `src/prototype/` as React components using the design system's Button and Dialog, with sample data in `samples.ts`. When a real screen is built, start from its prototype component and swap the sample data for the database. The augur.net pages there are reference copies; they get built in the website repo.
+
 ## Where values live
 
 - **Server environment** (`deploy/.env`): secrets and per-server values, such as `APP_SECRET`, AWS keys and region, the SNS topic, the site and manager addresses. See `.env.example` and `src/env.ts`.
@@ -60,15 +66,21 @@ Checks: `bun test`, `bun run typecheck`, `bun run lint`, `bun run build`. Tests 
 
 The manager redirects to the public site for every result, so those pages share the site's look. The website must serve these under `SITE_URL`:
 
-| Path | Shown when |
-| --- | --- |
-| `/newsletter/check-inbox/` | the form was accepted (form posts without JavaScript) |
-| `/newsletter/invalid/` | the address was rejected, or a confirmation or unsubscribe link is broken |
-| `/newsletter/error/` | the manager couldn't save it, or too many tries |
-| `/newsletter/confirmed/` | a confirmation link worked (also on a second click) |
-| `/newsletter/expired/` | a confirmation link is older than 7 days |
-| `/newsletter/unsubscribe/?t=<token>` | the footer link was clicked; the page asks, then posts to `MANAGER_URL/u/<token>` |
-| `/newsletter/unsubscribed/` | unsubscribing worked |
+| Path | Shown when | Canvas artboard |
+| --- | --- | --- |
+| `/newsletter/subscribed/` | the form was accepted (form posts without JavaScript) | FooterSignup |
+| `/newsletter/invalid/` | the address was rejected | FooterSignup (error) |
+| `/newsletter/error/` | the manager couldn't save it, or too many tries | |
+| `/newsletter/confirmed/` | a confirmation link worked | Confirm |
+| `/newsletter/confirm-used/` | the link was used before, or the address has since unsubscribed | ConfirmUsed |
+| `/newsletter/confirm-expired/` | the link is older than 7 days; its form posts to `/api/subscribe` again | ConfirmExpired |
+| `/newsletter/confirm-invalid/` | the link is broken | ConfirmInvalid |
+| `/newsletter/unsubscribe/?t=<token>` | the footer link was clicked; the page asks, then posts to `MANAGER_URL/u/<token>` | Unsubscribe |
+| `/newsletter/unsubscribed/` | unsubscribing worked | Unsubscribe (done) |
+| `/newsletter/already-unsubscribed/` | the address was already off the list | UnsubscribeAlready |
+| `/newsletter/unsubscribe-invalid/` | the unsubscribe link is broken | UnsubscribeInvalid |
+
+JSON answers from `/api/subscribe` are `{"result": "subscribed" | "invalid" | "error"}`.
 
 ## Deploy
 
@@ -86,11 +98,13 @@ Add `deploy/backup.sh` to cron for nightly database copies.
 
 ## What's built and what's next
 
-Built: the data model, signup with double opt-in, confirm and unsubscribe (including one-click), the send queue and worker, the SES mailer, the SNS webhook, admin sign-in, the app shell, and the Campaigns (list), Subscribers (counts) and Settings (sender details) screens.
+Built: the data model, signup with double opt-in, confirm and unsubscribe (including one-click), the send queue and worker, the SES mailer, the SNS webhook, admin sign-in, the app shell, the Campaigns (list), Subscribers (counts) and Settings (sender details) screens on real data, both emails, and the full prototype.
 
-Next: the campaign editor with test send and the send dialog, the campaign report, the full subscribers screen with export, import and data deletion, the sending checks and setup wizard, and the confirmation email copy and site pages from the screens work.
+Next: wire the prototype's editor, report, subscribers, settings checks and setup wizard to real data, and build the augur.net pages listed above in the website repo.
 
 ## Open items
+
+- The augur.net pages in the design show the subscriber's address. The manager sends only a token to the site, so either the site asks the manager for the address or the pages drop it.
 
 - Off-server backups: where the nightly copies go.
 - The worker waits for the web server so only one process applies migrations; keep it that way when changing the compose file.
