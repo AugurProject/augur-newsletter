@@ -1,0 +1,15 @@
+/* Prototype chrome: deliberately neutral (system font, greys) so it never reads as part of the Augur UI. */
+.proto{min-height:100vh;display:flex;flex-direction:column}
+.proto-bar{position:relative;z-index:50;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding:10px 20px;background:#27272a;color:#f4f4f5;border-bottom:1px solid #3f3f46;font:400 13px/18px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.proto-title{display:flex;flex-direction:column;gap:2px;margin-right:auto}
+.proto-title strong{font-weight:600;font-size:14px}
+.proto-title span,.proto-field span{color:#a1a1aa}
+.proto-field{display:flex;align-items:center;gap:8px}
+.proto-field select{height:30px;padding:0 8px;border:1px solid #3f3f46;border-radius:6px;background:#18181b;color:#f4f4f5;font:inherit}
+.proto-seg{display:inline-flex;padding:2px;gap:2px;background:#18181b;border-radius:8px}
+.proto-seg button{min-height:28px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:#a1a1aa;font:inherit;cursor:pointer}
+.proto-seg button[aria-pressed="true"]{background:#52525b;color:#fff;font-weight:600}
+.proto-address{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d4d4d8;padding:6px 10px;border:1px solid #3f3f46;border-radius:14px;background:#18181b;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.proto-bar :focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
+.proto-app{flex:1}
+.proto-page{min-height:100vh}
