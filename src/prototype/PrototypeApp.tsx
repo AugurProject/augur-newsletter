@@ -1,6 +1,7 @@
 /** The clickable prototype: every screen from the design canvas, on sample data, behind admin sign-in. */
 import { useEffect, useState } from 'react';
-import { allRoutes, managerRoutes, routes, scenarios, type Route, type Scenario } from './samples';
+import { allRoutes, managerRoutes, type Route, type Scenario } from './samples';
+import { ProtoControls } from './ProtoControls';
 import { Button, ConfirmDialog, Icon, PortalContext, type Go } from './ui';
 import { Campaigns } from './screens/Campaigns';
 import { Editor } from './screens/Editor';
@@ -50,7 +51,6 @@ export default function PrototypeApp() {
   };
 
   const inShell = managerRoutes.includes(route);
-  const address = allRoutes.find((r) => r.id === route)?.address ?? '';
 
   const screen = (() => {
     switch (route) {
@@ -79,35 +79,6 @@ export default function PrototypeApp() {
 
   return (
     <div className="proto">
-      <div role="toolbar" aria-label="Prototype controls" className="proto-bar">
-        <div className="proto-title">
-          <strong>Prototype</strong>
-          <span>Sample data only. Nothing here is saved or sent.</span>
-        </div>
-        <label className="proto-field">
-          <span>Screen</span>
-          <select value={route} onChange={(e) => go(e.target.value as Route)}>
-            {routes.map((g) => (
-              <optgroup key={g.group} label={g.group}>
-                {g.items.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
-              </optgroup>
-            ))}
-          </select>
-        </label>
-        <label className="proto-field">
-          <span>Sample state</span>
-          <select value={scenario} onChange={(e) => { setScenario(e.target.value as Scenario); setNotice(true); }}>
-            {scenarios.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-          </select>
-        </label>
-        <div role="group" aria-label="App theme" className="proto-seg">
-          {(['dark', 'light'] as const).map((t) => (
-            <button key={t} type="button" aria-pressed={theme === t} onClick={() => setTheme(t)}>{t === 'dark' ? 'Dark' : 'Light'}</button>
-          ))}
-        </div>
-        <span className="proto-address" aria-label="Where this screen lives">{address}</span>
-      </div>
-
       <div ref={setAppEl} className="app proto-app" data-theme={pageTheme}>
         <PortalContext.Provider value={appEl}>
           {inShell && scenario === 'setup' && notice && (
@@ -161,6 +132,9 @@ export default function PrototypeApp() {
             </>} />
         </PortalContext.Provider>
       </div>
+
+      <ProtoControls route={route} scenario={scenario} theme={theme} go={go}
+        setScenario={(s) => { setScenario(s); setNotice(true); }} setTheme={setTheme} />
     </div>
   );
 }

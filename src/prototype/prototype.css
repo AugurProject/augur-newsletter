@@ -1,15 +1,35 @@
-/* Prototype chrome: deliberately neutral (system font, greys) so it never reads as part of the Augur UI. */
-.proto{min-height:100vh;display:flex;flex-direction:column}
-.proto-bar{position:relative;z-index:50;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding:10px 20px;background:#27272a;color:#f4f4f5;border-bottom:1px solid #3f3f46;font:400 13px/18px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.proto-title{display:flex;flex-direction:column;gap:2px;margin-right:auto}
-.proto-title strong{font-weight:600;font-size:14px}
-.proto-title span,.proto-field span{color:#a1a1aa}
-.proto-field{display:flex;align-items:center;gap:8px}
-.proto-field select{height:30px;padding:0 8px;border:1px solid #3f3f46;border-radius:6px;background:#18181b;color:#f4f4f5;font:inherit}
-.proto-seg{display:inline-flex;padding:2px;gap:2px;background:#18181b;border-radius:8px}
-.proto-seg button{min-height:28px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:#a1a1aa;font:inherit;cursor:pointer}
-.proto-seg button[aria-pressed="true"]{background:#52525b;color:#fff;font-weight:600}
-.proto-address{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d4d4d8;padding:6px 10px;border:1px solid #3f3f46;border-radius:14px;background:#18181b;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.proto-bar :focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
-.proto-app{flex:1}
+/* Prototype controls float over the screen, so every screen keeps its real layout.
+   They use design system roles in the dark theme, with a shadow to lift them off the page. */
+.proto-app{min-height:100vh}
 .proto-page{min-height:100vh}
+
+.proto-float{position:fixed;z-index:45;bottom:max(16px,env(safe-area-inset-bottom));right:max(16px,env(safe-area-inset-right));
+  max-width:calc(100vw - 32px);color:var(--foreground);font-family:var(--augur-font-secondary)}
+.proto-float[data-side="left"]{right:auto;left:max(16px,env(safe-area-inset-left))}
+.proto-float :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.proto-float .icon-btn{width:32px;height:32px}
+
+.proto-panel{width:320px;max-width:100%;padding:12px 16px 16px;gap:14px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.proto-head{display:flex;align-items:flex-start;gap:4px;margin-right:-8px}
+.proto-head>.stack{flex:1}
+.proto-field{display:flex;flex-direction:column;gap:6px}
+.proto-select{display:flex;align-items:center;gap:2px}
+.proto-select select{flex:1;min-width:0}
+.proto-float select{appearance:none;cursor:pointer;padding-right:32px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center}
+.proto-seg{display:flex;gap:2px}
+.proto-seg{padding:2px;background:var(--muted)}
+.proto-seg .aug-button{flex:1;justify-content:center;color:var(--muted-foreground)}
+.proto-seg .aug-button[aria-pressed="true"]{background:var(--accent);color:var(--foreground);box-shadow:inset 0 -2px 0 var(--primary)}
+.proto-address{margin:0;padding-top:10px;border-top:1px solid var(--border-quiet);font-size:12px;line-height:16px}
+
+.proto-pill{display:flex;align-items:center;gap:2px;padding:4px;background:var(--card);border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.proto-pill-label{display:flex;align-items:center;gap:8px;min-width:0;height:32px;padding:0 10px;border:0;background:none;color:var(--foreground);cursor:pointer}
+.proto-pill-label:hover{background:var(--accent)}
+.proto-pill-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}
+
+@media (prefers-reduced-motion:no-preference){
+  .proto-panel,.proto-pill{animation:proto-in .14s ease-out}
+  @keyframes proto-in{from{opacity:0;transform:translateY(6px)}}
+}

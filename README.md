@@ -44,7 +44,7 @@ Checks: `bun test`, `bun run typecheck`, `bun run lint`, `bun run build`. Tests 
 
 ## Prototype
 
-Every screen from the design canvas, clickable, on sample data, at `/prototype` (admins only). A bar on top switches the screen, the sample state (first run, ready, sending, paused by AWS) and the theme. Nothing there is saved or sent. It is on by default outside production; set `PROTOTYPE=on` to show it on a server.
+Every screen from the design canvas, clickable, on sample data, at `/prototype` (admins only). A floating panel in the corner switches the screen, the sample state (first run, ready, sending, paused by AWS) and the theme; it collapses to a small pill with previous and next buttons, can move to the other corner, and Esc hides it. Nothing there is saved or sent. It is on by default outside production; set `PROTOTYPE=on` to show it on a server.
 
 The screens live in `src/prototype/` as React components using the design system's Button and Dialog, with sample data in `samples.ts`. When a real screen is built, start from its prototype component and swap the sample data for the database. The augur.net pages there are reference copies; they get built in the website repo.
 
