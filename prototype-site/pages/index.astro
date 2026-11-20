@@ -1,0 +1,8 @@
+---
+// The public static preview of the prototype (bun run build:prototype). Sample data only; no server.
+import Base from '../../src/layouts/Base.astro';
+import PrototypeApp from '../../src/prototype/PrototypeApp';
+---
+<Base title="Prototype">
+  <PrototypeApp client:only="react" />
+</Base>
