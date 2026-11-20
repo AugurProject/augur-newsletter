@@ -1,4 +1,4 @@
-/** The clickable prototype: every screen from the design canvas, on sample data, behind admin sign-in. */
+/** The clickable prototype: every screen from the design canvas, on sample data. Served as its own static site from prototype-site/, not by the manager. */
 import { useEffect, useState } from 'react';
 import { allRoutes, managerRoutes, type Route, type Scenario } from './samples';
 import { ProtoControls } from './ProtoControls';

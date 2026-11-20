@@ -1,4 +1,4 @@
-/** Sample data for the prototype at /prototype, taken from the design canvas. Nothing here is real. */
+/** Sample data for the prototype, taken from the design canvas. Nothing here is real. */
 
 export type Scenario = 'setup' | 'ready' | 'sending' | 'problem';
 export const scenarios: { id: Scenario; label: string }[] = [
