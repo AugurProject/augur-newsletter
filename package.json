@@ -9,7 +9,7 @@
   "dependencies": {
     "@astrojs/node": "^11.1.14",
     "@astrojs/react": "^7.1.9",
-    "@augurproject/design-system": "https://github.com/AugurProject/augur-design-system/releases/download/v0.3.0/augurproject-design-system-0.3.0.tgz",
+    "@augurproject/design-system": "https://github.com/AugurProject/augur-design-system/releases/download/v0.4.0/augurproject-design-system-0.4.0.tgz",
     "@aws-sdk/client-sesv2": "^3.1181.0",
     "@react-email/components": "^1.0.12",
     "@react-email/render": "^2.3.1",

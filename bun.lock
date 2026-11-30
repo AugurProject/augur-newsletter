@@ -7,7 +7,7 @@
       "dependencies": {
         "@astrojs/node": "^11.1.14",
         "@astrojs/react": "^7.1.9",
-        "@augurproject/design-system": "https://github.com/AugurProject/augur-design-system/releases/download/v0.3.0/augurproject-design-system-0.3.0.tgz",
+        "@augurproject/design-system": "https://github.com/AugurProject/augur-design-system/releases/download/v0.4.0/augurproject-design-system-0.4.0.tgz",
         "@aws-sdk/client-sesv2": "^3.1181.0",
         "@react-email/components": "^1.0.12",
         "@react-email/render": "^2.3.1",
@@ -81,7 +81,7 @@
 
     "@astrojs/yaml2ts": ["@astrojs/yaml2ts@0.2.4", "", { "dependencies": { "yaml": "^2.8.3" } }, "sha512-8oddpOae35pJsXPQXhTkM0ypfKPskVsh2bCxRtbf7e+/Epw2nReakFYpLKjZMEr75CsoF203PMnCocpfz0s69A=="],
 
-    "@augurproject/design-system": ["@augurproject/design-system@https://github.com/AugurProject/augur-design-system/releases/download/v0.3.0/augurproject-design-system-0.3.0.tgz", { "dependencies": { "@fontsource/schibsted-grotesk": "5.3.0", "@fontsource/sora": "5.3.0" }, "peerDependencies": { "radix-ui": "1.6.7", "react": "^19.0.0" }, "optionalPeers": ["radix-ui", "react"] }, "sha512-zPUSPIQDHk4pVYngIiUxK5r/semDBgpRxqFSH/fb0A+b0fwARErrPE905QCEHF8wc9VrDcKjKIZby0CvLR7mfw=="],
+    "@augurproject/design-system": ["@augurproject/design-system@https://github.com/AugurProject/augur-design-system/releases/download/v0.4.0/augurproject-design-system-0.4.0.tgz", { "dependencies": { "@fontsource/schibsted-grotesk": "5.3.0", "@fontsource/sora": "5.3.0" }, "peerDependencies": { "radix-ui": "1.6.7", "react": "^19.0.0" }, "optionalPeers": ["radix-ui", "react"] }, "sha512-zVX9YeOYhz9GdOvStMZE3hLdpcdx0sNgss+xiXg3Nq7RMcYO7aEcvJ/jX/e4LwiftWeCGPJxsc+hFv23j486Ww=="],
 
     "@aws-sdk/client-sesv2": ["@aws-sdk/client-sesv2@3.1181.0", "", { "dependencies": { "@aws-sdk/core": "^3.981.2", "@aws-sdk/credential-provider-node": "^3.972.99", "@aws-sdk/signature-v4-multi-region": "^3.996.52", "@aws-sdk/types": "^3.975.1", "@smithy/core": "^3.41.1", "@smithy/fetch-http-handler": "^5.8.1", "@smithy/node-http-handler": "^4.14.2", "@smithy/types": "^4.20.0", "tslib": "^2.6.2" } }, "sha512-sLaqGKPURDOrTIsW3z7oyjodG7gPIqWgBOP+lqKSRrVCLra3AfAS2LvOmOL7ga++HkbicylijFKNn+v7jBbQBg=="],
 
